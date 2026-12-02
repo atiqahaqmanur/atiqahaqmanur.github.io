@@ -9,10 +9,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* animated background (self-contained, works even if style.css is older) */
+.hero{background:none!important;overflow:hidden;position:relative}
+section.alt{background:rgba(255,255,255,.7)!important;backdrop-filter:blur(8px)}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before,body::after{content:"";position:fixed;z-index:-2;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.7}
+body::before{width:560px;height:560px;top:-140px;left:-140px;background:radial-gradient(circle,#ff9ccc,transparent 70%);animation:float1 16s ease-in-out infinite alternate}
+body::after{width:640px;height:640px;bottom:-180px;right:-160px;background:radial-gradient(circle,#a98bff,transparent 70%);animation:float2 20s ease-in-out infinite alternate}
+.hero .wrap{position:relative;z-index:1}
+.role{background-image:linear-gradient(90deg,#d6336c,#6d3fe0,#d6336c)!important;background-size:200% auto;animation:shine 6s linear infinite}
+.win{animation:rise .8s ease both,bob 6s ease-in-out .8s infinite}
+@keyframes float1{to{transform:translate(280px,220px) scale(1.25)}}
+@keyframes float2{to{transform:translate(-300px,-180px) scale(1.2)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><b>AA</b>Atiqah Aqma</a>
+  <a class="logo" href="#top"><b>NA</b>Atiqah Aqma</a>
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -49,6 +67,7 @@
   <span class="c">cgpa</span>: <span class="n">3.7</span>,
   <span class="c">stack</span>: [<span class="s">"Java"</span>, <span class="s">"Python"</span>, <span class="s">"PHP"</span>, <span class="s">"Android"</span>],
   <span class="c">interests</span>: [<span class="s">"Front-end"</span>, <span class="s">"UI/UX"</span>],
+  <span class="c">internship</span>: <span class="s">"30 Nov 2026 to 16 Apr 2027"</span>
 };</pre>
   </div>
 </div></section>
@@ -62,11 +81,10 @@
       <p>Languages: Bahasa Melayu (native) and English (good written and spoken).</p>
     </div>
     <div class="focus">
-      <h3>What I Aspire to Explore: </h3>
+      <h3>What I am looking for</h3>
       <ul>
         <li>Software development</li>
-        <li>Web Application Development</li>
-        <li>Front-End Technologies</li>
+        <li>Web and front-end development</li>
         <li>UI/UX design</li>
       </ul>
     </div>
@@ -111,10 +129,10 @@
   <div class="head"><h2>Education</h2></div>
   <div class="tl">
     <article>
-      <span class="when">2024 - NOW</span>
+      <span class="when">Expected graduation 2027</span>
       <h3>Politeknik Muadzam Shah</h3>
       <p>Diploma in Information Technology (Software and Development), CGPA 3.7</p>
-      <ul><li>System Analysis and Design, Cloud Computing, Database and Web Development</li><li>Mobile Application Development, Python Programming, Data Visualisation </li></ul>
+      <ul><li>System Analysis and Design, Cloud Computing, Database and Web Development</li><li>Mobile Application Development, Python Programming, Data Visualisation (Power BI)</li></ul>
     </article>
     <article class="p">
       <span class="when">2023</span>
@@ -127,12 +145,14 @@
   <div class="head"><h2>Leadership</h2></div>
   <div class="tl">
     <article class="p">
-      <article>
-      <span class="when">Pembimbing Rakan Siswa (PRS)</span>
-      <ul><li>Biro Kerohanian</li><li>Biro Sukarelawan</li><li>Biro Akhrab Siswa</li><li>Biro Jabatan Teknologi Maklumat dan Komunikasi</li></ul>
+      <span class="when">Rakan Siswa YADIM (RSY), 2 semesters</span>
+      <h3>Timbalan Pengerusi 1</h3>
+      <ul><li>Committee Member, Exco Khidmat Bakti</li><li>Floor Manager, RSY Annual General Meeting 2026</li><li>Program Secretariat, IRSYAD Negeri Pahang 2026</li></ul>
     </article>
-      <span class="when">Rakan Siswa YADIM (RSY)</span>
-      <ul><li>Timbalan Pengurusi 1</li><li>Exco Khidmat Bakti</li></ul>
+    <article>
+      <span class="when">Pembimbing Rakan Siswa (PRS), 1 semester each</span>
+      <h3>Committee Member across four bureaus</h3>
+      <ul><li>Biro Kerohanian</li><li>Biro Sukarelawan</li><li>Biro Akhrab Siswa</li><li>Biro Jabatan Teknologi Maklumat dan Komunikasi</li></ul>
     </article>
   </div>
   <h3 class="sub">Achievements</h3>
@@ -144,14 +164,45 @@
   <div class="contact">
     <div>
       <h2>Let's work together</h2>
+      <p>I am available for an industrial internship from 30 November 2026 to 16 April 2027. Send me a message and I will reply as soon as I can.</p>
     </div>
     <div class="links">
       <a href="mailto:atiqahaqma14@gmail.com"><small>Email</small>atiqahaqma14@gmail.com</a>
       <a href="https://github.com/atiqahaqmanur"><small>GitHub</small>github.com/atiqahaqmanur</a>
+      <a href="#top"><small>Based in</small>Ampang, Selangor</a>
     </div>
   </div>
 </div></section>
 </main>
 <footer>&copy; 2026 Nur Atiqah Aqma</footer>
+<script>
+(function(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var c=document.getElementById("bg"),x=c.getContext("2d"),W,H,P=[],m={x:-999,y:-999},d=Math.min(window.devicePixelRatio||1,2);
+  function mk(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:1.6+Math.random()*2.2,c:Math.random()<.5?"214,51,108":"109,63,224"}}
+  function size(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    var n=Math.min(Math.max(Math.round(W*H/15000),28),90);while(P.length<n)P.push(mk());P.length=n}
+  addEventListener("resize",size);
+  addEventListener("mousemove",function(e){m.x=e.clientX;m.y=e.clientY});
+  addEventListener("mouseout",function(){m.x=m.y=-999});
+  size();
+  function tick(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){
+      var a=P[i];a.x+=a.vx;a.y+=a.vy;
+      if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+      for(var j=i+1;j<P.length;j++){
+        var b=P[j],dx=a.x-b.x,dy=a.y-b.y,q=Math.sqrt(dx*dx+dy*dy);
+        if(q<140){x.strokeStyle="rgba(109,63,224,"+(1-q/140)*.28+")";x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+      }
+      var mx=a.x-m.x,my=a.y-m.y,md=Math.sqrt(mx*mx+my*my);
+      if(md<180){x.strokeStyle="rgba(214,51,108,"+(1-md/180)*.45+")";x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}
+      x.fillStyle="rgba("+a.c+",.7)";x.beginPath();x.arc(a.x,a.y,a.r,0,6.2832);x.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
 </body>
 </html>
