@@ -68,9 +68,9 @@ h2{font-size:2rem;letter-spacing:-.03em;font-weight:800}
 .project li{margin-bottom:8px}
 .stack{display:flex;gap:8px;flex-wrap:wrap}
 .stack span{padding:5px 14px;border-radius:8px;background:var(--ink);color:#fff;font-size:.82rem;font-weight:600}
-.model{background:linear-gradient(160deg,#fde4f0,#ece4ff);padding:34px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.model{background:var(--white);border-left:1px solid var(--line);padding:34px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .model h4{font-size:.95rem;color:var(--ink)}
-.col{background:var(--white);border-radius:12px;padding:12px 16px;border-left:5px solid var(--rose);font-family:"JetBrains Mono",Consolas,monospace;font-size:.85rem;font-weight:600}
+.col{background:var(--white);border-radius:12px;padding:12px 16px;border-left:5px solid var(--rose);box-shadow:0 2px 10px rgba(109,63,224,.12);font-family:"JetBrains Mono",Consolas,monospace;font-size:.85rem;font-weight:600}
 .col:nth-of-type(even){border-left-color:var(--plum);margin-left:22px}
 
 /* skills table */
