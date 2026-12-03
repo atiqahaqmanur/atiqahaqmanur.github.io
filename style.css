@@ -106,6 +106,19 @@ h2{font-size:2rem;letter-spacing:-.03em;font-weight:800}
 .links small{display:block;color:#cfc3ea;font-weight:500}
 footer{text-align:center;padding:32px;color:var(--muted);font-size:.85rem}
 
+.btn-fyp {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 22px;
+  background: #5b3fd6;
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .2s, background .2s;
+}
+.btn-fyp:hover { background: #4529b8; transform: translateY(-2px); }
+
 @media(max-width:820px){
 .hero .wrap,.about,.project,.contact{grid-template-columns:1fr}
 .nav ul{display:none}
